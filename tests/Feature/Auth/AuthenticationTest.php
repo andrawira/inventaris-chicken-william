@@ -12,43 +12,48 @@ class AuthenticationTest extends TestCase
 
     public function test_login_screen_can_be_rendered(): void
     {
-        $response = $this->get('/login');
-
-        $response->assertStatus(200);
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Username')
+            ->assertSee('Kata sandi');
     }
 
-    public function test_users_can_authenticate_using_the_login_screen(): void
+    public function test_users_can_authenticate_using_their_username(): void
     {
-        $user = User::factory()->create();
-
-        $response = $this->post('/login', [
-            'email' => $user->email,
-            'password' => 'password',
-        ]);
-
-        $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
-    }
-
-    public function test_users_can_not_authenticate_with_invalid_password(): void
-    {
-        $user = User::factory()->create();
+        $user = User::factory()->create(['username' => 'kasir']);
 
         $this->post('/login', [
-            'email' => $user->email,
-            'password' => 'wrong-password',
-        ]);
+            'username' => $user->username,
+            'password' => 'password',
+        ])->assertRedirect(route('bahan-baku.index', absolute: false));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_users_cannot_authenticate_with_an_invalid_password(): void
+    {
+        User::factory()->create(['username' => 'kasir']);
+
+        $this->from('/login')->post('/login', [
+            'username' => 'kasir',
+            'password' => 'kata-sandi-salah',
+        ])->assertRedirect('/login')
+            ->assertSessionHasErrors('username');
 
         $this->assertGuest();
     }
 
     public function test_users_can_logout(): void
     {
-        $user = User::factory()->create();
-
-        $response = $this->actingAs($user)->post('/logout');
+        $this->actingAs(User::factory()->create())
+            ->post('/logout')
+            ->assertRedirect('/login');
 
         $this->assertGuest();
-        $response->assertRedirect('/');
+    }
+
+    public function test_registration_is_not_available(): void
+    {
+        $this->get('/register')->assertNotFound();
     }
 }

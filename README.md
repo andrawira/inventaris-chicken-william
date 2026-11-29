@@ -63,32 +63,41 @@ Pengembangan kode dibagi menjadi tiga modul utama agar cepat divalidasi bersama 
 
 ## Teknologi yang Digunakan
 
-*(Sesuaikan bagian ini dengan stack pilihan tim, diutamakan open-source / gratis)*
-* **Frontend:** `[Contoh: Tailwind CSS + Blade / React / Next.js]`
-* **Backend:** `[Contoh: Laravel / Express.js / Next.js API Routes]`
-* **Database:** `[Contoh: MySQL / PostgreSQL / SQLite]`
+* **Frontend:** Blade, Tailwind CSS, dan Alpine.js
+* **Backend:** Laravel 13
+* **Database:** SQLite untuk pengembangan lokal; koneksi lain dapat diatur melalui `.env`
 
 ---
 
 ## Instalasi & Menjalankan Secara Lokal
 
 ```bash
-# 1. Clone repositori
-git clone <url-repositori-anda>
-cd inventaris-chicken-william
-
-# 2. Install dependensi
-# (contoh untuk Node.js / PHP Laravel — sesuaikan)
+# Install dependensi PHP dan frontend
+composer install
 npm install
-# atau: composer install
 
-# 3. Salin konfigurasi environment
+# Siapkan environment dan database SQLite
 cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
 
-# 4. Jalankan migrasi & seeder data awal (akun demo & bahan baku awal)
-# npm run db:migrate && npm run db:seed
-# atau: php artisan migrate --seed
+# Jalankan aplikasi dan asset frontend di terminal terpisah
+php artisan serve
+npm run dev
+```
 
-# 5. Jalankan server pengembangan
-# npm run dev
-# atau: php artisan serve
+### Akun Demo Modul 1
+
+| Peran | Username | Kata sandi |
+| :--- | :--- | :--- |
+| Pemilik usaha | `owner` | `password` |
+| Admin / kasir | `admin_kasir` | `password` |
+| Koki | `koki` | `password` |
+
+Seeder juga menambahkan delapan bahan baku awal. Akun dan kata sandi demo hanya untuk pengembangan lokal; ganti sebelum aplikasi digunakan di lingkungan produksi.
+
+Jika database sudah menggunakan skema akun Laravel lama, buat cadangan database lalu jalankan `php artisan migrate --seed`. Migrasi kompatibilitas mempertahankan nama dan kata sandi yang sudah ter-hash, membentuk username dari bagian alamat email sebelum `@`, dan memberi akun lama peran `admin_kasir`. Alamat email lama dihapus; migrasi ini tidak dapat di-rollback, jadi pulihkan cadangan untuk membatalkannya.
+
+### Modul 1
+
+Halaman **Data Bahan Baku** memerlukan autentikasi. Admin/kasir dapat mengelola bahan baku, pemilik usaha dapat memperbarui Batas Minimum, dan koki memiliki akses baca saja. Akun baru tidak dapat mendaftar sendiri.
