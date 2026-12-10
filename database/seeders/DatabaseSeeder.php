@@ -41,5 +41,7 @@ class DatabaseSeeder extends Seeder
                 [...$bahan, 'stok_sekarang' => $bahan['stok_awal']],
             );
         }
+
+        $this->call(MenuSeeder::class);
     }
 }

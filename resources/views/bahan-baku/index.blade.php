@@ -2,6 +2,7 @@
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
+                <a href="{{ route('dashboard') }}" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold text-orange-800 hover:bg-orange-50">← Kembali ke Dashboard</a>
                 <p class="text-sm font-semibold text-orange-700">Inventaris</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-stone-900">Data Bahan Baku</h1>
                 <p class="mt-1 text-sm text-stone-600">Lihat ketersediaan bahan dan kelola batas minimum stok.</p>

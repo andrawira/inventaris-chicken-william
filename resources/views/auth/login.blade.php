@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="mb-8 text-center">
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-orange-700">Chicken William</p>
+        <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold uppercase tracking-[0.18em] text-orange-700 hover:bg-orange-50">Chicken William</a>
         <h1 class="mt-2 text-2xl font-bold text-stone-900">Masuk ke Inventaris</h1>
         <p class="mt-2 text-sm text-stone-600">Kelola persediaan bahan baku gerai.</p>
     </div>
@@ -30,4 +30,7 @@
     </form>
 
     <p class="mt-6 text-center text-xs text-stone-500">Gunakan akun yang diberikan oleh pemilik usaha.</p>
+    <a href="{{ url('/') }}" class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-semibold text-orange-800 hover:bg-orange-50">
+        ← Kembali ke Halaman Utama
+    </a>
 </x-guest-layout>

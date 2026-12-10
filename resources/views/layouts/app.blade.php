@@ -26,7 +26,7 @@
                 </header>
             @endisset
 
-            <main>
+            <main @auth class="pb-[calc(4rem+env(safe-area-inset-bottom))] xl:pb-0" @endauth>
                 {{ $slot }}
             </main>
         </div>

@@ -15,7 +15,10 @@ class AuthenticationTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee('Username')
-            ->assertSee('Kata sandi');
+            ->assertSee('Kata sandi')
+            ->assertSee('Kembali ke Halaman Utama')
+            ->assertSee('href="'.url('/').'"', false)
+            ->assertSee(asset('images/chicken-william-logo.jpg'), false);
     }
 
     public function test_users_can_authenticate_using_their_username(): void
@@ -25,7 +28,7 @@ class AuthenticationTest extends TestCase
         $this->post('/login', [
             'username' => $user->username,
             'password' => 'password',
-        ])->assertRedirect(route('bahan-baku.index', absolute: false));
+        ])->assertRedirect(route('dashboard', absolute: false));
 
         $this->assertAuthenticatedAs($user);
     }
